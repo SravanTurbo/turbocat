@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# AWS Configuration for data-pipelines PRODUCTION environment
+# AWS Configuration for turbocat PRODUCTION environment
 # Covers orchestrator infra (DB, AWS creds) and shared ClickHouse destination.
 # Per-connector secrets (Razorpay, Kapture, etc.) are managed dynamically
 # via the orchestrator API when a connection is created.
@@ -9,10 +9,10 @@
 
 set -e
 
-SERVICE_PREFIX="data-pipelines"  # prod has no suffix, consistent with IAMx convention
+SERVICE_PREFIX="turbocat"  # prod has no suffix, consistent with IAMx convention
 AWS_REGION="ap-south-1"
 
-echo "Setting up AWS configuration for data-pipelines PRODUCTION environment..."
+echo "Setting up AWS configuration for turbocat PRODUCTION environment..."
 echo "  Prefix: ${SERVICE_PREFIX}"
 echo ""
 echo "WARNING: PRODUCTION ENVIRONMENT"
@@ -62,7 +62,7 @@ create_secret() {
         --secret-string "${value}" \
         --description "${description}" \
         --region "${AWS_REGION}" \
-        --tags '[{"Key":"Service","Value":"data-pipelines"},{"Key":"Environment","Value":"prod"}]' \
+        --tags '[{"Key":"Service","Value":"turbocat"},{"Key":"Environment","Value":"prod"}]' \
         2>/dev/null \
         || aws secretsmanager update-secret \
             --region "${AWS_REGION}" \
@@ -74,30 +74,30 @@ create_secret() {
 # Orchestrator — Database (RDS)
 # =============================================================================
 
-create_ssm_param "database.host"   "" "RDS host for data-pipelines"
-create_ssm_param "database.port"   "5432"             "RDS port for data-pipelines"
-create_ssm_param "database.name"   "" "RDS database name for data-pipelines"
-create_ssm_param "database.user"   ""   "RDS user for data-pipelines"
+create_ssm_param "database.host"   "" "RDS host for turbocat"
+create_ssm_param "database.port"   "5432"             "RDS port for turbocat"
+create_ssm_param "database.name"   "" "RDS database name for turbocat"
+create_ssm_param "database.user"   ""   "RDS user for turbocat"
 # TODO: fill in before running
-create_secret    "database.password" "" "RDS password for data-pipelines"
+create_secret    "database.password" "" "RDS password for turbocat"
 
 # =============================================================================
 # Shared ClickHouse Destination
 # =============================================================================
 
-create_ssm_param "clickhouse.host"     "TODO" "ClickHouse host for data-pipelines"
-create_ssm_param "clickhouse.port"     "9000" "ClickHouse port for data-pipelines"
-create_ssm_param "clickhouse.database" "default" "ClickHouse database for data-pipelines"
-create_ssm_param "clickhouse.user"     "default" "ClickHouse user for data-pipelines"
-create_ssm_param "clickhouse.secure"   "true"    "ClickHouse TLS for data-pipelines"
+create_ssm_param "clickhouse.host"     "TODO" "ClickHouse host for turbocat"
+create_ssm_param "clickhouse.port"     "9000" "ClickHouse port for turbocat"
+create_ssm_param "clickhouse.database" "default" "ClickHouse database for turbocat"
+create_ssm_param "clickhouse.user"     "default" "ClickHouse user for turbocat"
+create_ssm_param "clickhouse.secure"   "true"    "ClickHouse TLS for turbocat"
 # TODO: fill in before running
-create_secret    "clickhouse.password" "" "ClickHouse password for data-pipelines"
+create_secret    "clickhouse.password" "" "ClickHouse password for turbocat"
 
 # =============================================================================
 # Orchestrator — Scheduler
 # =============================================================================
 
-create_ssm_param "scheduler.poll_interval_seconds" "30" "Job poll interval for data-pipelines"
+create_ssm_param "scheduler.poll_interval_seconds" "30" "Job poll interval for turbocat"
 
 # =============================================================================
 # Orchestrator — Auth
@@ -106,11 +106,11 @@ create_ssm_param "scheduler.poll_interval_seconds" "30" "Job poll interval for d
 # =============================================================================
 
 # TODO: fill in before running
-create_secret    "auth.jwt_secret"    "" "JWT signing secret for data-pipelines"
-create_ssm_param "auth.jwt_algorithm" "HS256" "JWT algorithm for data-pipelines"
-create_secret    "auth.agent_api_key" "" "Agent shared API key for data-pipelines"
+create_secret    "auth.jwt_secret"    "" "JWT signing secret for turbocat"
+create_ssm_param "auth.jwt_algorithm" "HS256" "JWT algorithm for turbocat"
+create_secret    "auth.agent_api_key" "" "Agent shared API key for turbocat"
 # TODO: set to actual frontend origin(s) before running
-create_ssm_param "auth.cors_origins"  "" "Allowed CORS origins for data-pipelines"
+create_ssm_param "auth.cors_origins"  "" "Allowed CORS origins for turbocat"
 
 # =============================================================================
 # Summary

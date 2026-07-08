@@ -21,13 +21,13 @@ spec:
       serviceAccountName: orchestrator
       containers:
       - name: orchestrator
-        image: 767397958941.dkr.ecr.ap-south-1.amazonaws.com/orchestrator:latest
+        image: YOUR_AWS_ACCOUNT_ID.dkr.ecr.YOUR_AWS_REGION.amazonaws.com/orchestrator:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
         env:
         - name: AWS_REGION
-          value: "ap-south-1"
+          value: "YOUR_AWS_REGION"
         resources:
           requests:
             cpu: "100m"

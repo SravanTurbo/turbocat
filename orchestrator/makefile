@@ -5,7 +5,7 @@ ENV ?= local
 
 # ── Config ────────────────────────────────────────────────────
 AWS_REGION   ?= ap-south-1
-AWS_ACCOUNT  := 767397958941
+AWS_ACCOUNT  ?= YOUR_AWS_ACCOUNT_ID
 ORCHESTRATOR := orchestrator
 REPO_ROOT    := $(shell git rev-parse --show-toplevel)
 IMAGE        := $(AWS_ACCOUNT).dkr.ecr.$(AWS_REGION).amazonaws.com/$(ORCHESTRATOR)
